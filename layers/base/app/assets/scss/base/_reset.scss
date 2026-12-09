@@ -1,0 +1,18 @@
+// Base adjustments that Tailwind's preflight does not already cover.
+//
+// Tailwind preflight — loaded from app/assets/css/main.css — already normalizes
+// margins, box-sizing, media elements, and form-control inheritance. Do not
+// repeat any of that here.
+
+/// Smooth in-page anchor jumps, turned off for visitors who ask for less motion.
+/// There is no document-level Tailwind utility for the root element, so this one
+/// is genuinely global.
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

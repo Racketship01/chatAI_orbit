@@ -1,0 +1,16 @@
+@use 'sass:map';
+@use 'variables' as vars;
+
+/// Returns a width from $breakpoints.
+///
+/// @param {String} $name - A key of $breakpoints: 'sm', 'md', 'lg', 'xl', '2xl'.
+/// @return {Number} The breakpoint width.
+/// @example scss
+///   width: bp('md'); // 48rem
+@function bp($name) {
+  @if not map.has-key(vars.$breakpoints, $name) {
+    @error "Unknown breakpoint `#{$name}`. Expected one of: #{map.keys(vars.$breakpoints)}.";
+  }
+
+  @return map.get(vars.$breakpoints, $name);
+}

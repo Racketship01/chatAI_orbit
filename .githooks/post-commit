@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Regenerate the daily progress report after each commit.
+set -eu
+
+repo_root=$(git rev-parse --show-toplevel)
+bash "$repo_root/scripts/generate_report.sh"

@@ -1,0 +1,27 @@
+.app-canvas {
+  background-image: var(--app-canvas-background);
+}
+
+.app-caption {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  &--section {
+    font-size: 0.6875rem;
+  }
+
+  &--divider {
+    letter-spacing: 0.16em;
+  }
+
+  &--eyebrow {
+    font-weight: 600;
+    letter-spacing: 0.22em;
+  }
+}
+
+.app-display-title {
+  letter-spacing: -0.055em;
+}

@@ -1,0 +1,8 @@
+// Public API of the components layer.
+//
+// App-wide shared component styles only. Page-specific and component-specific
+// styles stay in the component's own <style scoped lang="scss"> block.
+
+@forward 'buttons';
+@forward 'forms';
+@forward 'presentation';

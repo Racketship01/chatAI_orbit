@@ -1,0 +1,11 @@
+// Project Sass entry point.
+//
+// Tailwind CSS and Nuxt UI are imported exactly once, by
+// app/assets/css/main.css, which nuxt.config.ts registers ahead of this file.
+// Sass owns the layers below and must never re-import Tailwind or Nuxt UI —
+//
+// Layer order here is the cascade order of the emitted CSS.
+
+@use 'base';
+@use 'themes';
+@use 'components';

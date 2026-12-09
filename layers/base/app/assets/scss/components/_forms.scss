@@ -1,0 +1,17 @@
+.app-input-panel {
+  border: 1px solid rgb(255 255 255 / 90%);
+  border-radius: 1.5rem;
+  background: rgb(255 255 255 / 95%);
+  box-shadow:
+    0 20px 25px -5px rgb(30 58 138 / 10%),
+    0 8px 10px -6px rgb(30 58 138 / 10%);
+
+  &:focus-within {
+    outline: 2px solid var(--color-blue-500, #3b82f6);
+  }
+
+  .dark & {
+    border-color: var(--color-slate-600, #475569);
+    background: var(--color-slate-800, #1e293b);
+  }
+}

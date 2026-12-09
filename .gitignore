@@ -1,0 +1,32 @@
+# Nuxt dev/build outputs
+.output
+.data
+.nuxt
+.nitro
+.cache
+dist
+
+# Node dependencies
+node_modules
+
+# Logs
+logs
+*.log
+
+# Local pnpm store/cache (used only in restricted environments)
+.pnpm-store
+.pnpm-cache
+
+# Misc
+.DS_Store
+.fleet
+.idea
+
+# Local env files
+.env
+.env.*
+!.env.example
+.env.live-test
+
+# Google OAuth client downloads include a private client secret.
+client_secret*.json

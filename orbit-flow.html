@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Orbit works | A visual guide</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;background:#f3f6fb;color:#17233a;font:16px/1.55 system-ui,sans-serif}
+  main{max-width:880px;margin:auto;padding:30px 18px 60px} header,section{background:white;border:1px solid #d5deeb;border-radius:16px;padding:clamp(18px,4vw,36px);margin:16px 0}
+  header{background:#152e59;color:white} h1,h2,h3,p{margin:0} h1{font-size:clamp(30px,6vw,48px)} h2{font-size:26px} h3{font-size:18px} p{margin-top:5px}
+  small,.label{font-weight:750;letter-spacing:.07em;text-transform:uppercase;font-size:12px}
+  nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px} nav a{color:white}
+  .box,.fork,.result{border:1px solid #a3b8d4;border-radius:10px;padding:12px 16px;background:#f1f6ff}
+  .fork{background:#fff7dd;border-color:#c6a85b;text-align:center;font-weight:700}
+  .result{background:#ecf7f4;border-color:#91b9ad} .stop{background:#fff2ed;border-color:#cfaa97}
+  .branches{display:grid;grid-template-columns:1fr 1fr;gap:12px} .flow{margin-top:18px}
+  .arrow{text-align:center;color:#456285;font-size:22px;line-height:1.25}
+  a{color:#184d95;text-underline-offset:3px} a:focus-visible{outline:3px solid #d78f00;outline-offset:2px}
+  code{font-size:.92em} details{border-top:1px solid #d5deeb;margin-top:18px;padding-top:12px}
+  summary{cursor:pointer;font-weight:650} li{margin:.4em 0} .note{margin-top:14px;color:#415570}
+  @media(max-width:560px){.branches{grid-template-columns:1fr} main{padding:8px 10px 30px}}
+  @media print{body{background:white} main{max-width:none;padding:0} nav{display:none} section{break-inside:avoid} header{background:white;color:#17233a}}
+</style>
+<main>
+<header>
+  <small>Orbit / Code walkthrough</small>
+  <h1>How Orbit works</h1>
+  <p>You type in the browser. Orbit's server checks the request and asks DeepInfra for a reply. Words appear as they arrive. Whether the conversation is saved depends on whether you're signed in.</p>
+  <nav aria-label="Jump to a flow"><a href="#open">1. Open Orbit</a><a href="#send">2. Send a message</a><a href="#reopen">3. Reopen a chat</a></nav>
+</header>
+<section id="open">
+  <small>01 / Enter the workspace</small><h2>What appears when I open Orbit?</h2>
+  <div class="flow">
+    <div class="box"><h3>Open the home page</h3><p>Nuxt puts the page inside the default layout. The layout shows the sidebar, the conversation area, and the message box.</p></div>
+    <div class="arrow" aria-hidden="true">&darr;</div>
+    <div class="fork">Does the current session belong to an account?</div>
+    <div class="arrow" aria-hidden="true">&swarr; &nbsp; &searr;</div>
+    <div class="branches">
+      <div class="result"><span class="label">No / Guest</span><h3>Start with browser memory</h3><p>You can chat without signing in. Orbit does not load saved conversations. Refreshing the page clears guest chats.</p></div>
+      <div class="result"><span class="label">Yes / Signed in</span><h3>Load sidebar titles</h3><p>The server returns IDs and titles for up to 50 of your recent chats. It does not send all their messages just to draw the sidebar.</p></div>
+    </div>
+  </div>
+  <p class="note"><strong>How sign-in fits:</strong> Choose Google or email and password on the sign-in page. After verification, the server starts a session tied to your account. Switching accounts resets the browser workspace; it does not turn a guest chat into a saved chat.</p>
+  <details><summary>See the code for this flow</summary><ul>
+    <li><a href="app/app.vue">app.vue</a> wraps the route in its layout. <a href="app/layouts/default.vue">default.vue</a> builds the chat screen.</li>
+    <li><a href="layers/auth/app/pages/sign-in.vue">Sign-in page</a> leads to the <a href="layers/auth/server/routes/auth/google.get.ts">Google handler</a> or <a href="layers/auth/server/api/auth/password.post.ts">password handler</a>.</li>
+    <li><a href="layers/chat/app/composables/useOrbitChatState.ts">useOrbitChatState.ts</a> holds the current workspace. <a href="layers/chat/server/api/chats.get.ts">chats.get.ts</a> handles the account's sidebar request.</li>
+  </ul></details>
+</section>
+<section id="send">
+  <small>02 / Follow one message</small><h2>What happens when I press Send?</h2>
+  <div class="flow">
+    <div class="box"><span class="label">Browser</span><h3>1. Send the draft</h3><p>For example, type “Help me plan Friday.” The message box tells <code>send()</code> to post the text to <code>/api/reply</code>. For a follow-up, guests send recent messages; signed-in users send the chat ID.</p></div>
+    <div class="arrow" aria-hidden="true">&darr;</div>
+    <div class="box"><span class="label">Orbit server</span><h3>2. Check before calling the AI</h3><p>Validate the input. For a saved follow-up, check ownership and read up to eight recent messages. Reserve a request against the usage limit and daily budget. If a check fails, stop before calling DeepInfra.</p></div>
+    <div class="arrow" aria-hidden="true">&darr;</div>
+    <div class="box"><span class="label">DeepInfra &rarr; Orbit server &rarr; Browser</span><h3>3. Show the answer as it arrives</h3><p>DeepInfra generates small pieces of text. The server forwards them and the browser appends them to a temporary preview. Seeing the first words does not mean the answer is saved.</p></div>
+    <div class="arrow" aria-hidden="true">&darr;</div>
+    <div class="fork">Did the AI stream finish with a nonempty answer?</div>
+    <div class="arrow" aria-hidden="true">&swarr; &nbsp; &searr;</div>
+    <div class="branches">
+      <div class="result"><span class="label">Yes / Complete</span><h3>Keep the finished turn</h3><p>For an account, the server saves the question and answer together in PostgreSQL. For a guest, it skips this save. The server signals completion; the browser adds both messages to the chat and clears the draft.</p></div>
+      <div class="result stop"><span class="label">No / Interrupted</span><h3>Keep the draft instead</h3><p>If the AI stops halfway, the server does not save the partial answer. Without a completion signal, the browser removes the preview, shows an error, and leaves your question in the message box.</p></div>
+    </div>
+  </div>
+  <p class="note">Guest messages still go to the AI provider. Orbit stores usage counters to enforce limits, but does not store guest transcripts in its database.</p>
+  <details><summary>See the code for this flow</summary><ol>
+    <li><a href="layers/chat/app/components/ChatComposer.vue">ChatComposer.vue</a> emits <code>send</code>. The layout connects that event to <a href="layers/chat/app/composables/useOrbitChat.ts">useOrbitChat.ts</a>, which sends the request and updates the preview.</li>
+    <li><a href="layers/chat/server/api/reply.post.ts">reply.post.ts</a> checks the request, uses <a href="server/utils/orbit-storage.ts">reserveOrbitUsage()</a> for the limits, and streams the provider's reply.</li>
+    <li><a href="layers/chat/server/repository/conversations.ts">saveTurn()</a> writes a completed account turn using Prisma, the code that talks to PostgreSQL. <a href="prisma/schema.prisma">schema.prisma</a> describes the stored records.</li>
+  </ol></details>
+</section>
+<section id="reopen">
+  <small>03 / Trace a sidebar click</small><h2>How does a saved chat reopen?</h2>
+  <div class="flow">
+    <div class="box"><h3>Click a conversation title</h3><p>The sidebar passes its ID to <code>choose(id)</code> in the layout. Unless a reply is in progress, <code>choose</code> calls <code>select(id)</code>, which sets the active chat and clears the composer.</p></div>
+    <div class="arrow" aria-hidden="true">&darr;</div>
+    <div class="fork">Are the selected chat's messages already in browser memory?</div>
+    <div class="arrow" aria-hidden="true">&swarr; &nbsp; &searr;</div>
+    <div class="branches">
+      <div class="result"><span class="label">Yes / Already opened</span><h3>Show the messages immediately</h3><p>No new request is needed. Guest chats also follow this path while the page stays open.</p></div>
+      <div class="box"><span class="label">No / Saved title only</span><h3>Fetch just this conversation</h3><p>The browser requests <code>GET /api/chats/:id</code>. The server checks the session and owner, then returns up to 24 messages in reading order. The browser displays them and keeps them for the next click. If loading fails, it offers Retry.</p></div>
+    </div>
+  </div>
+  <p class="note"><strong>Why 24 here but eight when sending?</strong> The first is the reading window for you. The second is the shorter context the AI uses to answer a follow-up.</p>
+  <details open><summary>Trace this one in your editor</summary><ol>
+    <li><a href="layers/base/app/components/ChatSidebar.vue">ChatSidebar.vue</a>: find <code>$emit('select', chat.id)</code>. This announces which title you clicked.</li>
+    <li><a href="app/layouts/default.vue">default.vue</a>: follow <code>@select="choose"</code> to <code>choose(id)</code>. Choosing <code>null</code> means “New chat.”</li>
+    <li><a href="layers/chat/app/composables/useOrbitChat.ts">useOrbitChat.ts</a>: find <code>select</code>, then <code>watch([active, retryCount]</code>. The watcher loads missing messages; the layout displays <code>active.messages</code>.</li>
+    <li><a href="layers/chat/server/api/chats/%5Bid%5D.get.ts">[id].get.ts</a> handles the request. <a href="layers/chat/server/repository/conversations.ts">recentMessages()</a> asks the database for that chat under that owner.</li>
+  </ol></details>
+</section>
+</main>
+</html>

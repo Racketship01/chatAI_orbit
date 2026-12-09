@@ -1,0 +1,49 @@
+{
+  "name": "chatAI",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "prisma generate && prisma migrate deploy && nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "lint:autofix": "bash scripts/lint-autofix.sh --fix",
+    "lint:check": "bash scripts/lint-autofix.sh --check",
+    "lint:staged": "bash scripts/lint-autofix.sh --staged",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "nuxt typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "report": "bash ./scripts/generate_report.sh",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "@nuxt/ui": "^4.12.2",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "^7.10.1",
+    "dotenv": "^18.0.10",
+    "nuxt": "^4.6.4",
+    "nuxt-auth-utils": "^0.6.2",
+    "prisma": "7.10.1",
+    "vue": "^3.5.45",
+    "vue-router": "^5.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@nuxt/eslint": "^1.17.0",
+    "@nuxt/test-utils": "^4.4.0",
+    "@vue/test-utils": "^2.6.0",
+    "eslint": "^10.15.0",
+    "happy-dom": "^21.0.4",
+    "husky": "^9.1.7",
+    "prettier": "^3.10.1",
+    "sass": "^1.108.2",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.0",
+    "vue-tsc": "^3.3.14"
+  }
+}

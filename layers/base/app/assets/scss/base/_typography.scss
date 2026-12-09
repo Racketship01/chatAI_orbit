@@ -1,0 +1,34 @@
+// Element-level typography defaults.
+//
+// Element selectors carry lower specificity than Tailwind's utility classes, so
+// a `text-4xl` on an <h1> still wins. Colors come from Nuxt UI runtime variables,
+// so light and dark mode need no branching here.
+
+@use '../abstracts' as *;
+
+body {
+  color: var(--ui-text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--ui-text-highlighted);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+// Give body copy a little more room once there is space for it.
+@include mq('md') {
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+}

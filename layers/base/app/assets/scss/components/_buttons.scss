@@ -1,0 +1,64 @@
+.app-action {
+  color: white;
+  background-color: var(--color-blue-600, #2563eb);
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-blue-700, #1d4ed8);
+  }
+
+  &:disabled {
+    background-color: var(--color-blue-500, #3b82f6);
+    opacity: 0.75;
+  }
+}
+
+.app-theme-track {
+  &[data-state='unchecked'] {
+    background-color: var(--color-blue-200, #bfdbfe);
+    border-color: var(--color-blue-600, #2563eb);
+  }
+
+  &[data-state='checked'] {
+    background-color: var(--color-blue-600, #2563eb);
+    border-color: var(--color-blue-400, #60a5fa);
+  }
+
+  &:focus-visible {
+    outline-color: var(--color-blue-700, #1d4ed8);
+
+    .dark & {
+      outline-color: var(--color-sky-300, #7dd3fc);
+    }
+  }
+}
+
+.app-theme-thumb {
+  background-color: white;
+}
+
+.app-theme-icon {
+  color: var(--color-blue-700, #1d4ed8);
+
+  .app-theme-track[data-state='checked'] & {
+    color: var(--color-indigo-700, #4338ca);
+  }
+}
+
+.app-prompt-card {
+  border: 1px solid rgb(255 255 255 / 80%);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 65%);
+
+  &:hover {
+    background: white;
+  }
+
+  .dark & {
+    border-color: var(--color-slate-600, #475569);
+    background: color-mix(in srgb, var(--color-slate-800, #1e293b) 80%, transparent);
+
+    &:hover {
+      background: var(--color-slate-700, #334155);
+    }
+  }
+}

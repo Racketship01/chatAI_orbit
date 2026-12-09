@@ -1,0 +1,10 @@
+// Public API of the abstracts layer.
+//
+// Consumers write:
+//   @use '~/assets/scss/abstracts' as *;
+//
+// This layer emits no CSS — it carries variables, functions, and mixins only.
+
+@forward 'variables';
+@forward 'functions';
+@forward 'mixins';

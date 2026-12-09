@@ -1,0 +1,18 @@
+// Compile-time Sass values only.
+//
+// Anything that must change at runtime, follow the active light/dark theme, or
+// be consumed by Tailwind or Nuxt UI belongs in a CSS variable instead — see
+// .agents/rules/system_design/design-tokens.md.
+//
+// Consumers reach these through the abstracts index:
+//   @use '~/assets/scss/abstracts' as *;
+
+/// Layout breakpoints. Values match Tailwind's default scale so Sass media
+/// queries and Tailwind's `sm:` / `md:` / `lg:` / `xl:` / `2xl:` variants agree.
+$breakpoints: (
+  'sm': 40rem,
+  'md': 48rem,
+  'lg': 64rem,
+  'xl': 80rem,
+  '2xl': 96rem,
+);

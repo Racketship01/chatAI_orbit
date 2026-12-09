@@ -1,0 +1,15 @@
+.nuxt
+.output
+.data
+.nitro
+.cache
+dist
+node_modules
+.pnpm-store
+.pnpm-cache
+pnpm-lock.yaml
+public
+report
+
+# Markdown is authored by hand; Prettier covers code and config
+*.md

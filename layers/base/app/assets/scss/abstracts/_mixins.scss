@@ -1,0 +1,21 @@
+@use 'functions' as fn;
+
+/// Min-width media query built from the shared breakpoint scale.
+///
+/// Prefer Tailwind's responsive variants (`md:flex`, `lg:grid-cols-3`) for
+/// anything expressible on an element. Reach for this mixin only where a utility
+/// cannot apply: multi-property component layouts, or third-party markup you
+/// cannot add classes to.
+///
+/// @param {String} $name - A key of $breakpoints: 'sm', 'md', 'lg', 'xl', '2xl'.
+/// @example scss
+///   .layout {
+///     @include mq('lg') {
+///       grid-template-columns: 16rem 1fr;
+///     }
+///   }
+@mixin mq($name) {
+  @media (min-width: fn.bp($name)) {
+    @content;
+  }
+}

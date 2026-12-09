@@ -1,0 +1,61 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="open" name="1. Open Orbit">
+    <mxGraphModel page="1" pageWidth="900" pageHeight="700" grid="1" gridSize="10"><root>
+      <mxCell id="0"/><mxCell id="1" parent="0"/>
+      <mxCell id="title" value="01   /   What happens when I open Orbit?" style="text;align=left;fontSize=24;fontStyle=1;fontColor=#193457;" vertex="1" parent="1"><mxGeometry x="40" y="20" width="800" height="50" as="geometry"/></mxCell>
+      <mxCell id="start" value="Open the home page&#10;app.vue loads the chat layout (default.vue)." style="rounded=1;whiteSpace=wrap;fillColor=#e7f0ff;fontSize=15;" vertex="1" parent="1"><mxGeometry x="270" y="90" width="360" height="70" as="geometry"/></mxCell>
+      <mxCell id="auth" value="Is the user&#10;signed in?" style="rhombus;whiteSpace=wrap;fillColor=#fff2cc;fontSize=15;" vertex="1" parent="1"><mxGeometry x="330" y="210" width="240" height="110" as="geometry"/></mxCell>
+      <mxCell id="guest" value="Guest workspace&#10;Chats stay in browser memory. Refreshing the page clears them." style="rounded=1;spacing=10;whiteSpace=wrap;fillColor=#e2f4ed;fontSize=15;" vertex="1" parent="1"><mxGeometry x="65" y="380" width="320" height="100" as="geometry"/></mxCell>
+      <mxCell id="account" value="Account workspace&#10;GET /api/chats loads IDs and titles for up to 50 recent chats, not their messages." style="rounded=1;spacing=10;whiteSpace=wrap;fillColor=#e2f4ed;fontSize=15;" vertex="1" parent="1"><mxGeometry x="515" y="380" width="320" height="100" as="geometry"/></mxCell>
+      <mxCell id="signin" value="Choose Sign in: Google or email and password. After verification, Orbit starts an account session. Guest chats are not transferred." style="rounded=1;spacing=10;whiteSpace=wrap;fillColor=#e7f0ff;fontSize=14;" vertex="1" parent="1"><mxGeometry x="65" y="540" width="320" height="95" as="geometry"/></mxCell>
+      <mxCell id="a" edge="1" source="start" target="auth" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="b" value="No" style="edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" edge="1" source="auth" target="guest" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="c" value="Yes" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" source="auth" target="account" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="d" value="Optional" edge="1" source="guest" target="signin" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0.5;entryY=1;" edge="1" source="signin" target="account" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    </root></mxGraphModel>
+  </diagram>
+  <diagram id="send" name="2. Send a message">
+    <mxGraphModel page="1" pageWidth="1000" pageHeight="1000" grid="1" gridSize="10"><root>
+      <mxCell id="0"/><mxCell id="1" parent="0"/>
+      <mxCell id="title" value="02   /   From a draft to a finished reply" style="text;align=left;fontSize=24;fontStyle=1;fontColor=#193457;" vertex="1" parent="1"><mxGeometry x="40" y="20" width="900" height="50" as="geometry"/></mxCell>
+      <mxCell id="draft" value="Browser: press Send&#10;ChatComposer.vue tells useOrbitChat.ts to post the draft to /api/reply." style="rounded=1;spacing=8;whiteSpace=wrap;fillColor=#e7f0ff;fontSize=15;" vertex="1" parent="1"><mxGeometry x="90" y="85" width="420" height="85" as="geometry"/></mxCell>
+      <mxCell id="checks" value="Server: reply.post.ts checks the request&#10;For follow-ups, use up to 8 recent messages. Check ownership for saved chats, then reserve quota and budget." style="rounded=1;spacing=8;whiteSpace=wrap;fillColor=#e7f0ff;fontSize=15;" vertex="1" parent="1"><mxGeometry x="90" y="210" width="420" height="95" as="geometry"/></mxCell>
+      <mxCell id="ready" value="Checks&#10;passed?" style="rhombus;fillColor=#fff2cc;fontSize=15;" vertex="1" parent="1"><mxGeometry x="200" y="345" width="200" height="90" as="geometry"/></mxCell>
+      <mxCell id="denied" value="Show an error and keep the draft. Do not call the AI." style="rounded=1;whiteSpace=wrap;spacing=8;fillColor=#fce8de;fontSize=15;" vertex="1" parent="1"><mxGeometry x="585" y="355" width="310" height="70" as="geometry"/></mxCell>
+      <mxCell id="preview" value="DeepInfra sends words in small pieces. Orbit forwards them; the browser displays a preview, not a saved answer." style="rounded=1;spacing=8;whiteSpace=wrap;fillColor=#e7f0ff;fontSize=15;" vertex="1" parent="1"><mxGeometry x="90" y="485" width="420" height="85" as="geometry"/></mxCell>
+      <mxCell id="done" value="Did the AI finish&#10;a nonempty reply?" style="rhombus;fillColor=#fff2cc;fontSize=15;" vertex="1" parent="1"><mxGeometry x="170" y="615" width="260" height="120" as="geometry"/></mxCell>
+      <mxCell id="drop" value="Interrupted: discard the partial preview and keep the draft. Do not save an unfinished answer." style="rounded=1;spacing=8;whiteSpace=wrap;fillColor=#fce8de;fontSize=15;" vertex="1" parent="1"><mxGeometry x="585" y="630" width="310" height="90" as="geometry"/></mxCell>
+      <mxCell id="save" value="Signed in: save the question and answer together in PostgreSQL.&#10;Guest: skip the database save." style="rounded=1;spacing=8;whiteSpace=wrap;fillColor=#e2f4ed;fontSize=15;" vertex="1" parent="1"><mxGeometry x="90" y="790" width="420" height="90" as="geometry"/></mxCell>
+      <mxCell id="finish" value="On completion, the browser adds both messages to the chat and clears the draft." style="rounded=1;spacing=8;whiteSpace=wrap;fillColor=#e2f4ed;fontSize=15;" vertex="1" parent="1"><mxGeometry x="585" y="790" width="310" height="90" as="geometry"/></mxCell>
+      <mxCell id="a" edge="1" source="draft" target="checks" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="b" edge="1" source="checks" target="ready" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="c" value="No" edge="1" source="ready" target="denied" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="d" value="Yes" edge="1" source="ready" target="preview" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e" edge="1" source="preview" target="done" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="f" value="No" edge="1" source="done" target="drop" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="g" value="Yes" edge="1" source="done" target="save" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="h" edge="1" source="save" target="finish" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    </root></mxGraphModel>
+  </diagram>
+  <diagram id="reopen" name="3. Reopen a chat">
+    <mxGraphModel page="1" pageWidth="900" pageHeight="800" grid="1" gridSize="10"><root>
+      <mxCell id="0"/><mxCell id="1" parent="0"/>
+      <mxCell id="title" value="03   /   From a sidebar click to the conversation" style="text;align=left;fontSize=24;fontStyle=1;fontColor=#193457;" vertex="1" parent="1"><mxGeometry x="40" y="20" width="820" height="50" as="geometry"/></mxCell>
+      <mxCell id="click" value="Click a title in ChatSidebar.vue.&#10;The sidebar sends the selected chat ID to the layout." style="rounded=1;spacing=8;whiteSpace=wrap;fillColor=#e7f0ff;fontSize=15;" vertex="1" parent="1"><mxGeometry x="245" y="85" width="410" height="75" as="geometry"/></mxCell>
+      <mxCell id="choose" value="default.vue: choose(id) ignores clicks during a reply. Otherwise, select(id) sets the active chat and clears the composer." style="rounded=1;spacing=8;whiteSpace=wrap;fillColor=#e7f0ff;fontSize=15;" vertex="1" parent="1"><mxGeometry x="245" y="205" width="410" height="85" as="geometry"/></mxCell>
+      <mxCell id="cache" value="Messages already&#10;in browser memory?" style="rhombus;fillColor=#fff2cc;fontSize=15;" vertex="1" parent="1"><mxGeometry x="300" y="335" width="300" height="120" as="geometry"/></mxCell>
+      <mxCell id="local" value="Use the messages already in the workspace. No server request." style="rounded=1;spacing=8;whiteSpace=wrap;fillColor=#e2f4ed;fontSize=15;" vertex="1" parent="1"><mxGeometry x="65" y="500" width="315" height="95" as="geometry"/></mxCell>
+      <mxCell id="fetch" value="GET /api/chats/:id checks the owner and returns the latest 24 messages in reading order. Keep them in the workspace." style="rounded=1;spacing=8;whiteSpace=wrap;fillColor=#e7f0ff;fontSize=15;" vertex="1" parent="1"><mxGeometry x="500" y="500" width="335" height="95" as="geometry"/></mxCell>
+      <mxCell id="show" value="Show the conversation in the layout." style="rounded=1;whiteSpace=wrap;fillColor=#e2f4ed;fontSize=15;" vertex="1" parent="1"><mxGeometry x="65" y="680" width="315" height="70" as="geometry"/></mxCell>
+      <mxCell id="retry" value="Show a loading error and offer Retry." style="rounded=1;whiteSpace=wrap;fillColor=#fce8de;fontSize=15;" vertex="1" parent="1"><mxGeometry x="500" y="680" width="335" height="70" as="geometry"/></mxCell>
+      <mxCell id="a" edge="1" source="click" target="choose" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="b" edge="1" source="choose" target="cache" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="c" value="Yes" style="edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" edge="1" source="cache" target="local" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="d" value="No" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" source="cache" target="fetch" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e" edge="1" source="local" target="show" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="f" value="Loaded" edge="1" source="fetch" target="show" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="g" value="Failed" edge="1" source="fetch" target="retry" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    </root></mxGraphModel>
+  </diagram>
+</mxfile>

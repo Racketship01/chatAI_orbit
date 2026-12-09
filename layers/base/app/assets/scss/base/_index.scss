@@ -1,0 +1,6 @@
+// Public API of the base layer.
+//
+// Order matters: reset first, then typography, so typography can rely on it.
+
+@forward 'reset';
+@forward 'typography';
