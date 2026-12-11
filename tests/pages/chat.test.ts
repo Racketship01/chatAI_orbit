@@ -1,11 +1,15 @@
 import { mountSuspended, registerEndpoint } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import DefaultLayout from '../../app/layouts/default.vue'
 import ChatPage from '../../app/pages/index.vue'
 
 describe('chat workspace', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
   it('keeps the draft after a stream interruption and reopens only completed turns', async () => {
+    const dataLayer: unknown[] = []
+    vi.stubGlobal('dataLayer', dataLayer)
     const partialReply = 'Here are the first words'
     const followUp = 'An unfinished follow-up'
     let requestCount = 0
@@ -42,8 +46,10 @@ describe('chat workspace', () => {
     await page.get('form').trigger('submit')
     await flushPromises()
     await expect.poll(() => page.find('[role="log"]').text()).toContain('A mock')
+    expect(dataLayer).toEqual([])
     finish()
     await expect.poll(() => page.find('[role="log"]').text()).toContain('A mock provider reply')
+    expect(dataLayer).toStrictEqual([{ event: 'chat_reply_completed' }])
     await button('New chat').trigger('click')
     expect(page.find('[role="log"]').exists()).toBe(false)
     await button('Brainstorm three ideas').trigger('click')
@@ -55,6 +61,7 @@ describe('chat workspace', () => {
     await expect.poll(() => page.get('[role="log"]').text()).toContain(partialReply)
     disconnect()
     await expect.poll(() => page.find('[role="alert"]').text()).toContain('Your draft has been kept')
+    expect(dataLayer).toStrictEqual([{ event: 'chat_reply_completed' }])
     expect(page.get('textarea').element.value).toBe(followUp)
     expect(page.get('[role="log"]').text()).not.toContain(partialReply)
     page.unmount()

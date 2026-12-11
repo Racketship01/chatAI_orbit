@@ -140,6 +140,10 @@ export function useOrbitChat() {
       state.activeId = chat.id
       draft.value = ''
       measure('complete')
+      if (import.meta.client) {
+        const browser = window as Window & { dataLayer?: unknown[] }
+        ;(browser.dataLayer ??= []).push({ event: 'chat_reply_completed' })
+      }
     } catch (err) {
       if (state !== workspace.value) return
       if (err && typeof err === 'object' && 'statusCode' in err && err.statusCode === 429) {

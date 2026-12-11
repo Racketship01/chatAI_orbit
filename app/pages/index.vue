@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup lang="ts" >
 definePageMeta({ layout: 'default' })
 const { loggedIn } = useUserSession()
 useSeoMeta({
